@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Supply Chain Breakdown Predictor</title>
+    <style>
+        /* ── Reset & Base ────────────────────────────────────── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f172a; color: #e2e8f0;
+            line-height: 1.6;
+        }
+        a { color: #38bdf8; text-decoration: none; }
+
+        /* ── Layout ──────────────────────────────────────────── */
+        .container { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border-bottom: 1px solid #334155; padding: 1.5rem 0; text-align: center;
+        }
+        header h1 { font-size: 1.75rem; color: #38bdf8; }
+        header p  { color: #94a3b8; margin-top: .25rem; font-size: .95rem; }
+
+        /* ── Cards ───────────────────────────────────────────── */
+        .grid { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        @media (max-width: 768px) { .grid-2 { grid-template-columns: 1fr; } }
+
+        .card {
+            background: #1e293b; border: 1px solid #334155;
+            border-radius: .75rem; padding: 1.25rem; overflow: hidden;
+        }
+        .card h2 {
+            font-size: 1.1rem; color: #38bdf8; margin-bottom: .75rem;
+            border-bottom: 1px solid #334155; padding-bottom: .5rem;
+        }
+
+        /* ── Buttons / Inputs ────────────────────────────────── */
+        button, .btn {
+            background: #2563eb; color: #fff; border: none;
+            padding: .55rem 1.25rem; border-radius: .5rem;
+            cursor: pointer; font-size: .9rem; transition: background .15s;
+        }
+        button:hover { background: #1d4ed8; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+
+        input, textarea {
+            width: 100%; background: #0f172a; color: #e2e8f0;
+            border: 1px solid #334155; border-radius: .5rem;
+            padding: .5rem .75rem; font-size: .9rem; margin-bottom: .75rem;
+        }
+        textarea { min-height: 100px; resize: vertical; }
+
+        /* ── Tags / Badges ───────────────────────────────────── */
+        .badge {
+            display: inline-block; padding: .15rem .55rem;
+            border-radius: 999px; font-size: .75rem; font-weight: 600;
+        }
+        .badge-high   { background: #dc2626; color: #fff; }
+        .badge-medium { background: #f59e0b; color: #000; }
+        .badge-low    { background: #22c55e; color: #000; }
+        .badge-critical { background: #9333ea; color: #fff; }
+
+        .tag {
+            display: inline-block; background: #334155; color: #cbd5e1;
+            padding: .1rem .5rem; border-radius: .25rem; font-size: .75rem;
+            margin: .15rem .15rem 0 0;
+        }
+
+        /* ── Alert List ──────────────────────────────────────── */
+        .alert-item {
+            background: #0f172a; border: 1px solid #334155;
+            border-radius: .5rem; padding: .85rem 1rem; margin-bottom: .6rem;
+        }
+        .alert-item h3 { font-size: .95rem; color: #f1f5f9; margin-bottom: .35rem; }
+        .alert-meta { font-size: .8rem; color: #94a3b8; margin-bottom: .35rem; }
+
+        /* ── Impact chain (vertical flow) ────────────────────── */
+        .chain { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+        .chain span { background: #334155; padding: .2rem .6rem; border-radius: .25rem; font-size: .8rem; }
+        .chain .arrow { background: none; color: #38bdf8; font-weight: bold; }
+
+        /* ── News list ───────────────────────────────────────── */
+        .news-item {
+            border-bottom: 1px solid #1e293b; padding: .65rem 0;
+        }
+        .news-item:last-child { border-bottom: none; }
+        .news-item h4  { font-size: .9rem; color: #e2e8f0; }
+        .news-item p   { font-size: .8rem; color: #94a3b8; margin-top: .2rem; }
+
+        /* ── Spinner ─────────────────────────────────────────── */
+        .spinner {
+            display: inline-block; width: 1rem; height: 1rem;
+            border: 2px solid #334155; border-top-color: #38bdf8;
+            border-radius: 50%; animation: spin .6s linear infinite;
+            vertical-align: middle; margin-right: .4rem;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .hidden { display: none; }
+
+        /* ── Recommendation list ─────────────────────────────── */
+        .rec-list { list-style: none; }
+        .rec-list li {
+            position: relative; padding-left: 1.25rem; margin-bottom: .35rem;
+            font-size: .85rem; color: #cbd5e1;
+        }
+        .rec-list li::before {
+            content: '✓'; position: absolute; left: 0; color: #22c55e; font-weight: bold;
+        }
+
+        .empty-state { color: #475569; text-align: center; padding: 2rem 0; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>&#x1F6A8; AI Supply Chain Breakdown Predictor</h1>
+        <p>Monitor global events &middot; Predict disruptions &middot; Get actionable insights</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ── Controls ──────────────────────────────────────── -->
+    <div class="grid grid-2" style="margin-top:1.25rem;">
+        <div class="card">
+            <h2>&#x1F4F0; Fetch News</h2>
+            <input type="text" id="newsQuery" placeholder="Search query (e.g. semiconductor shortage) ..." />
+            <button id="btnFetchNews" onclick="fetchNews()">Fetch Latest News</button>
+            <span id="newsSpinner" class="spinner hidden"></span>
+        </div>
+        <div class="card">
+            <h2>&#x1F50D; Analyze Event</h2>
+            <input type="text" id="eventTitle" placeholder="Event title ..." />
+            <textarea id="eventContent" placeholder="Paste article or event description ..."></textarea>
+            <button id="btnAnalyze" onclick="analyzeEvent()">Run Analysis</button>
+            <span id="analyzeSpinner" class="spinner hidden"></span>
+        </div>
+    </div>
+
+    <!-- ── Main content ─────────────────────────────────── -->
+    <div class="grid grid-2">
+
+        <!-- Left: News feed -->
+        <div class="card" style="max-height:520px;overflow-y:auto;">
+            <h2>&#x1F310; Latest News</h2>
+            <div id="newsFeed"><p class="empty-state">Click "Fetch Latest News" to load articles.</p></div>
+        </div>
+
+        <!-- Right: Latest alert -->
+        <div class="card">
+            <h2>&#x26A0;&#xFE0F; Latest Alert</h2>
+            <div id="latestAlert"><p class="empty-state">Run an analysis to generate an alert.</p></div>
+        </div>
+    </div>
+
+    <!-- ── Alerts history ────────────────────────────────── -->
+    <div class="card" style="margin-top:1.25rem;">
+        <h2 style="display:flex;justify-content:space-between;align-items:center;">
+            &#x1F4CB; Alert History
+            <button onclick="loadAlerts()" style="font-size:.8rem;padding:.35rem .75rem;">Refresh</button>
+        </h2>
+        <div id="alertsHistory"><p class="empty-state">No alerts yet.</p></div>
+    </div>
+</div>
+
+<script>
+const API = '/api';
+
+// ── Helpers ─────────────────────────────────────────────────
+
+function riskBadge(level) {
+    const cls = {HIGH:'badge-high',MEDIUM:'badge-medium',LOW:'badge-low',CRITICAL:'badge-critical'}[level] || 'badge-medium';
+    return `<span class="badge ${cls}">${level}</span>`;
+}
+
+function renderChain(chain) {
+    if (!chain || !chain.length) return '<span class="tag">N/A</span>';
+    return '<div class="chain">' + chain.map((s, i) =>
+        (i > 0 ? '<span class="arrow">&rarr;</span>' : '') + `<span>${s}</span>`
+    ).join('') + '</div>';
+}
+
+function tags(arr) {
+    if (!arr || !arr.length) return '<span class="tag">—</span>';
+    return arr.map(t => `<span class="tag">${t}</span>`).join('');
+}
+
+// ── Fetch News ──────────────────────────────────────────────
+
+async function fetchNews() {
+    const q = document.getElementById('newsQuery').value;
+    const spinner = document.getElementById('newsSpinner');
+    const btn = document.getElementById('btnFetchNews');
+    spinner.classList.remove('hidden'); btn.disabled = true;
+
+    try {
+        const url = q ? `${API}/news?query=${encodeURIComponent(q)}` : `${API}/news`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const feed = document.getElementById('newsFeed');
+        if (!data.articles || data.articles.length === 0) {
+            feed.innerHTML = '<p class="empty-state">No articles found.</p>';
+            return;
+        }
+        feed.innerHTML = data.articles.map(a => `
+            <div class="news-item">
+                <h4>${a.url ? `<a href="${a.url}" target="_blank">${a.title}</a>` : a.title}</h4>
+                <p>${a.description || ''}</p>
+                <p style="color:#64748b;font-size:.75rem;">${a.source} &middot; ${a.published_at || ''}</p>
+            </div>
+        `).join('');
+    } catch (e) {
+        document.getElementById('newsFeed').innerHTML = '<p class="empty-state">Error fetching news.</p>';
+    } finally {
+        spinner.classList.add('hidden'); btn.disabled = false;
+    }
+}
+
+// ── Analyze Event ───────────────────────────────────────────
+
+async function analyzeEvent() {
+    const title = document.getElementById('eventTitle').value.trim();
+    const content = document.getElementById('eventContent').value.trim();
+    if (!title && !content) { alert('Enter a title or description.'); return; }
+
+    const spinner = document.getElementById('analyzeSpinner');
+    const btn = document.getElementById('btnAnalyze');
+    spinner.classList.remove('hidden'); btn.disabled = true;
+
+    try {
+        const res = await fetch(`${API}/analyze-event`, {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ title: title || 'Untitled event', content: content || title }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const alert_data = await res.json();
+        renderAlert(document.getElementById('latestAlert'), alert_data);
+        loadAlerts();
+    } catch (e) {
+        document.getElementById('latestAlert').innerHTML = `<p class="empty-state">Analysis failed: ${e.message}</p>`;
+    } finally {
+        spinner.classList.add('hidden'); btn.disabled = false;
+    }
+}
+
+// ── Render one alert ────────────────────────────────────────
+
+function renderAlert(container, a) {
+    container.innerHTML = `
+        <div class="alert-item" style="border-color:#2563eb;">
+            <h3>${a.event} ${riskBadge(a.risk_level)}</h3>
+            <div class="alert-meta">
+                ${a.event_type} &middot; ${a.location} &middot; Severity: ${a.severity}
+                &middot; Probability: ${(a.probability * 100).toFixed(0)}%
+                &middot; Est. delay: ${a.estimated_delay_weeks} wks
+            </div>
+
+            <p style="font-size:.85rem;color:#94a3b8;margin:.4rem 0 .2rem;">Impact Chain:</p>
+            ${renderChain(a.impact_chain)}
+
+            <p style="font-size:.85rem;color:#94a3b8;margin:.6rem 0 .2rem;">Affected Industries:</p>
+            ${tags(a.affected_industries)}
+
+            <p style="font-size:.85rem;color:#94a3b8;margin:.6rem 0 .2rem;">Affected Companies:</p>
+            ${tags(a.affected_companies)}
+
+            ${a.historical_similar_events && a.historical_similar_events.length
+                ? `<p style="font-size:.85rem;color:#94a3b8;margin:.6rem 0 .2rem;">Similar Past Events:</p>${tags(a.historical_similar_events)}`
+                : ''}
+
+            <p style="font-size:.85rem;color:#94a3b8;margin:.6rem 0 .2rem;">Recommendations:</p>
+            <ul class="rec-list">${(a.recommendations || []).map(r => `<li>${r}</li>`).join('')}</ul>
+
+            <p style="font-size:.7rem;color:#475569;margin-top:.6rem;">Generated: ${a.timestamp || ''}</p>
+        </div>
+    `;
+}
+
+// ── Load alert history ──────────────────────────────────────
+
+async function loadAlerts() {
+    try {
+        const res = await fetch(`${API}/alerts`);
+        const data = await res.json();
+        const el = document.getElementById('alertsHistory');
+        if (!data || data.length === 0) {
+            el.innerHTML = '<p class="empty-state">No alerts yet.</p>';
+            return;
+        }
+        el.innerHTML = data.map(a => {
+            return `
+                <div class="alert-item">
+                    <h3>${a.event} ${riskBadge(a.risk_level)}</h3>
+                    <div class="alert-meta">
+                        ${a.event_type} &middot; ${a.location} &middot; ${a.severity}
+                        &middot; ${(a.probability * 100).toFixed(0)}% &middot; ${a.estimated_delay_weeks} wks delay
+                    </div>
+                    ${renderChain(a.impact_chain)}
+                    <div style="margin-top:.35rem;">${tags(a.affected_industries)}</div>
+                </div>`;
+        }).join('');
+    } catch (e) {
+        document.getElementById('alertsHistory').innerHTML = '<p class="empty-state">Could not load alerts.</p>';
+    }
+}
+
+// Auto-load alerts on page load
+loadAlerts();
+</script>
+</body>
+</html>

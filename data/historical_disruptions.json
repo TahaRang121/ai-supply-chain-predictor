@@ -1,0 +1,137 @@
+[
+  {
+    "event": "COVID-19 Pandemic",
+    "location": "Global",
+    "impact": "Global shipping delays, factory shutdowns, labor shortages, port congestion. Container shipping rates increased 5-10x. Manufacturing output dropped by 30-50% in affected regions.",
+    "industries": ["logistics", "retail", "electronics", "automotive", "pharmaceuticals", "textiles"],
+    "year": 2020,
+    "duration_weeks": 104,
+    "severity": "CRITICAL"
+  },
+  {
+    "event": "Suez Canal Blockage (Ever Given)",
+    "location": "Egypt",
+    "impact": "6-day blockage disrupted 12% of global trade. Over 400 ships delayed. Estimated $9.6 billion in trade held up per day. Oil prices spiked temporarily.",
+    "industries": ["logistics", "oil", "retail", "automotive"],
+    "year": 2021,
+    "duration_weeks": 4,
+    "severity": "HIGH"
+  },
+  {
+    "event": "Taiwan Semiconductor Drought",
+    "location": "Taiwan",
+    "impact": "Severe water shortages threatened TSMC chip production. Semiconductor supply chain disruption affected global electronics manufacturing.",
+    "industries": ["electronics", "semiconductors", "automotive", "telecommunications"],
+    "year": 2021,
+    "duration_weeks": 16,
+    "severity": "HIGH"
+  },
+  {
+    "event": "Texas Winter Storm (Uri)",
+    "location": "United States, Texas",
+    "impact": "Petrochemical plants shut down, causing resin and plastic shortages. Auto manufacturers halted production due to parts shortages.",
+    "industries": ["chemicals", "automotive", "plastics", "energy"],
+    "year": 2021,
+    "duration_weeks": 8,
+    "severity": "HIGH"
+  },
+  {
+    "event": "China Port Congestion (Yantian)",
+    "location": "China, Shenzhen",
+    "impact": "Major port partially shut due to COVID outbreak. Container dwell times tripled. Export delays of 2-3 weeks for electronics and consumer goods.",
+    "industries": ["logistics", "electronics", "retail", "consumer goods"],
+    "year": 2021,
+    "duration_weeks": 6,
+    "severity": "HIGH"
+  },
+  {
+    "event": "Russia-Ukraine War",
+    "location": "Ukraine, Russia",
+    "impact": "Disrupted grain exports (30% of global wheat), neon gas supply (critical for chip lithography), energy supply to Europe. Sanctions disrupted trade routes.",
+    "industries": ["agriculture", "energy", "semiconductors", "metals", "logistics"],
+    "year": 2022,
+    "duration_weeks": 52,
+    "severity": "CRITICAL"
+  },
+  {
+    "event": "Shanghai COVID Lockdown",
+    "location": "China, Shanghai",
+    "impact": "Two-month lockdown shut factories and the world's busiest port. Tesla and Apple suppliers halted. Container ship queues exceeded 300 vessels.",
+    "industries": ["automotive", "electronics", "logistics", "consumer goods"],
+    "year": 2022,
+    "duration_weeks": 10,
+    "severity": "CRITICAL"
+  },
+  {
+    "event": "Fukushima Earthquake and Tsunami",
+    "location": "Japan",
+    "impact": "Devastated manufacturing in Tohoku region. Auto parts and electronics component shortages globally. Nuclear disaster caused long-term zone exclusions.",
+    "industries": ["automotive", "electronics", "energy", "chemicals"],
+    "year": 2011,
+    "duration_weeks": 24,
+    "severity": "CRITICAL"
+  },
+  {
+    "event": "Thailand Floods",
+    "location": "Thailand",
+    "impact": "Massive flooding destroyed hard drive manufacturing facilities. Global HDD prices doubled. Affected 25% of global hard drive production.",
+    "industries": ["electronics", "data storage", "automotive"],
+    "year": 2011,
+    "duration_weeks": 20,
+    "severity": "HIGH"
+  },
+  {
+    "event": "US-China Trade War Tariffs",
+    "location": "United States, China",
+    "impact": "Tariffs on $360 billion of goods disrupted supply chains. Companies relocated manufacturing. Increased costs for electronics, steel, and agricultural products.",
+    "industries": ["electronics", "agriculture", "steel", "manufacturing", "retail"],
+    "year": 2018,
+    "duration_weeks": 156,
+    "severity": "HIGH"
+  },
+  {
+    "event": "European Energy Crisis",
+    "location": "Europe",
+    "impact": "Natural gas prices surged 10x after Russian supply cuts. Manufacturing costs soared. Chemical and steel plants shut down or reduced output across Germany, France, and Italy.",
+    "industries": ["energy", "chemicals", "steel", "manufacturing", "agriculture"],
+    "year": 2022,
+    "duration_weeks": 40,
+    "severity": "HIGH"
+  },
+  {
+    "event": "Panama Canal Drought",
+    "location": "Panama",
+    "impact": "Low water levels reduced daily transits from 36 to 24 ships. Major delays for trade between Atlantic and Pacific. LNG and bulk carriers worst affected.",
+    "industries": ["logistics", "energy", "agriculture", "retail"],
+    "year": 2023,
+    "duration_weeks": 20,
+    "severity": "MEDIUM"
+  },
+  {
+    "event": "Red Sea / Houthi Attacks on Shipping",
+    "location": "Yemen, Red Sea",
+    "impact": "Major shipping companies rerouted vessels around Africa, adding 10-14 days to voyages. Freight costs doubled. Insurance premiums surged for Red Sea transits.",
+    "industries": ["logistics", "oil", "retail", "automotive", "consumer goods"],
+    "year": 2024,
+    "duration_weeks": 30,
+    "severity": "HIGH"
+  },
+  {
+    "event": "Global Semiconductor Shortage",
+    "location": "Global",
+    "impact": "Auto manufacturers lost $210 billion in revenue. Consumer electronics lead times stretched to 6+ months. Driven by pandemic demand surge and fab capacity limits.",
+    "industries": ["semiconductors", "automotive", "electronics", "telecommunications", "gaming"],
+    "year": 2021,
+    "duration_weeks": 78,
+    "severity": "CRITICAL"
+  },
+  {
+    "event": "Port of Los Angeles / Long Beach Congestion",
+    "location": "United States, California",
+    "impact": "Over 100 container ships waiting at anchor. Average container dwell time exceeded 8 days. Retail shelves empty ahead of holiday season.",
+    "industries": ["logistics", "retail", "consumer goods", "furniture"],
+    "year": 2021,
+    "duration_weeks": 16,
+    "severity": "HIGH"
+  }
+]
